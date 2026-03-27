@@ -1,0 +1,84 @@
+{
+  "info": {
+    "name": "Event Booking System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create User (Optional)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Shubham\",\n  \"email\": \"shubham@example.com\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create Event",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Concert\",\n  \"description\": \"Live music event\",\n  \"date\": \"2026-05-01T18:00:00.000Z\",\n  \"capacity\": 100\n}"
+        }
+      }
+    },
+    {
+      "name": "Book Ticket",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/bookings",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": 1,\n  \"event_id\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "Get User Bookings",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/users/1/bookings"
+      }
+    },
+    {
+      "name": "Attendance Check",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/events/1/attendance",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"booking_code\": \"EV1-U1-171234567\"\n}"
+        }
+      }
+    },
+    {
+      "name": "List Future Events",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/events"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
